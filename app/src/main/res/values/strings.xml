@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">FrameForge</string>
+    <string name="studio_tagline">Multi-Track Studio</string>
+    <string name="projects_header">Studio Projects</string>
+    <string name="new_project">New Project</string>
+    <string name="demo_project">Try Sample Edit</string>
+    <string name="import_media">Import Media</string>
+    <string name="export_video">Export</string>
+    <string name="empty_projects_title">Your timeline awaits</string>
+    <string name="empty_projects_subtitle">Start a blank canvas with your own clips or load a pre-built multi-track sample edit with keyframes.</string>
+    <string name="cd_play_pause">Play or pause preview</string>
+    <string name="cd_undo">Undo last edit</string>
+    <string name="cd_redo">Redo edit</string>
+    <string name="cd_add_keyframe">Add or toggle keyframe at playhead</string>
+    <string name="cd_split_clip">Split clip at playhead</string>
+    <string name="cd_delete_clip">Delete selected clip</string>
+    <string name="cd_back">Navigate back</string>
+</resources>

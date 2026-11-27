@@ -1,0 +1,6 @@
+{
+  "name": "FrameForge",
+  "description": "Multi-track mobile video editor with keyframe animation, color grading, overlays, and high-resolution MP4 export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
