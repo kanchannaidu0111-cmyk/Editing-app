@@ -10,6 +10,7 @@ import android.graphics.Typeface
 import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.core.content.res.ResourcesCompat
+import androidx.media3.common.C
 import androidx.media3.common.Effect
 import androidx.media3.common.MediaItem
 import androidx.media3.common.OverlaySettings
@@ -17,6 +18,7 @@ import androidx.media3.common.VideoCompositorSettings
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.ChannelMixingAudioProcessor
 import androidx.media3.common.audio.ChannelMixingMatrix
+import androidx.media3.common.audio.SpeedProvider
 import androidx.media3.common.util.Size
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.BitmapOverlay
@@ -192,10 +194,26 @@ object Media3CompositionBuilder {
             )
         }
 
-        val audioProcessors = if (!clip.isMuted && clip.volume < 0.99f) {
-            buildVolumeProcessors(clip.volume)
-        } else {
-            emptyList()
+        if (clip.motionBlur > 0.01f) {
+            videoEffects.add(MotionBlurGlEffect(clip))
+        }
+
+        val audioProcessors = mutableListOf<AudioProcessor>()
+        if (!clip.isMuted && clip.volume < 0.99f) {
+            audioProcessors.addAll(buildVolumeProcessors(clip.volume))
+        }
+
+        // Apply speed increase/decrease (0.25x..4.0x) on video clips during export
+        if (clip.mediaType == ClipMediaType.VIDEO && kotlin.math.abs(clip.speed - 1f) > 0.02f) {
+            val clampedSpeed = clip.speed.coerceIn(0.25f, 4.0f)
+            val speedPair = Effects.createExperimentalSpeedChangingEffect(object : SpeedProvider {
+                override fun getSpeed(presentationTimeUs: Long): Float = clampedSpeed
+                override fun getNextSpeedChangeTimeUs(presentationTimeUs: Long): Long = C.TIME_UNSET
+            })
+            if (!forceMuteVideo && !clip.isMuted && clip.volume > 0.01f) {
+                audioProcessors.add(speedPair.first)
+            }
+            videoEffects.add(speedPair.second)
         }
 
         return if (clip.mediaType == ClipMediaType.IMAGE) {

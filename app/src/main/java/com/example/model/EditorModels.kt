@@ -106,6 +106,7 @@ data class TimelineClip(
     val brightness: Float = 0f,   // -0.5f..0.5f
     val contrast: Float = 0f,     // -0.5f..0.8f
     val saturation: Float = 0f,   // -100f..100f
+    val motionBlur: Float = 0f,   // 0f..1f
     val keyframes: List<Keyframe> = emptyList()
 ) {
     val effectiveDurationMs: Long
